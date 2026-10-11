@@ -19,8 +19,8 @@ shopt -s histappend
 set -o vi
 
 # for setting history length see HISTSIZE and HISTFILESIZE in bash(1)
-HISTSIZE=1000
-HISTFILESIZE=2000
+HISTSIZE=20000
+HISTFILESIZE=40000
 
 # check the window size after each command and, if necessary,
 # update the values of LINES and COLUMNS.
@@ -117,11 +117,32 @@ fi
 export PATH="/home/klingsor/.local/bin:$PATH"
 
 alias c="clear"
-alias wall="wal -a 80 -i ~/Pictures/picsilike/"
+alias wall="wal -a 80 -i ~/Pictures"
 alias xrs="xrdb ~/.Xresources"
 export PATH="/root/.local/bin:$PATH"
 alias polybar="polybar --config=~/.config/polybar/config top"
-export PATH="~/Documents/TALLER-MD/q-e-qe-7.1/bin:$PATH"
+export PATH="/home/klingsor/qe-7.1/bin:$PATH"
 alias visxhkd="vi ~/.config/sxhkd/sxhkdrc"
 alias casxhkd="cat ~/.config/sxhkd/sxhkdrc"
+alias tap="xinput set-prop \$(xinput list | grep Touchpad | awk '{print \$6}' | grep -Eo '[0-9][0-9]') \"Synaptics Tap Action\" 1, 1, 1, 1, 1, 1, 1"
 alias wifi="sudo bash ~/.config/scripts/wifi.sh"
+alias lang='setxkbmap -query |grep -q us && setxkbmap es || setxkbmap us'
+export EDITOR=vim
+# alias puma="ssh estudiante@puma.cnyn.unam.mx"
+alias sshkumiai="expect ~/.config/expects/sshkumiai.sh"
+export TERM=xterm-256color
+export PATH="/root/.local/bin:$PATH"
+export PATH="/home/klingsor/.local/pipx/venvs/pywalfox/lib/python3.11/site-packages/pywalfox/bin:$PATH"
+export PATH="home/klingsor/.cargo/bin:$PATH"
+export PATH="/usr/lib/R/bin/R:$PATH"
+  export MPIROOT="~/Documents/DFT/openmpi-5.0.1"
+  export PATH=$MPIROOT/bin:$PATH
+  export LD_LIBRARY_PATH=$MPIROOT/lib:$LD_LIBRARY_PATH
+  export MANPATH=$MPIROOT/share/man:$MANPATH
+  export PATH="$PATH:~/.julia/julia-1.10.4/bin"
+  export JULIA_NUM_THREADS=4
+
+export NVM_DIR="$HOME/.nvm"
+[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
+[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"  # This loads nvm bash_completion
+. "$HOME/.cargo/env"

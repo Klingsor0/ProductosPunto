@@ -1,10 +1,22 @@
 #include ".cache/wal/colors.Xresources"
 !! URxvt Appearance
-URxvt.font: xft:Anonymous Pro:style=Regular:size=11,xft:Fira Code Nerd:size=16
-URxvt.boldFont: xft:Anonymous Pro I:style=Bold:size=11
-URxvt.italicFont: xft:Anonymous Pro B:style=Italic:size=11
-URxvt.boldItalicfont: xft:Anonymous Pro BI:style=Bold Italic:size=11
-URxvt.letterSpace: 0
+
+!! URxvt.font: xft:Anonymous Pro:style=Regular:size=11, xft:Font Awesome Free 5:style=Regular:size=11, xft:Font Awesome Free 5:style=Solid:size=11
+!! URxvt.boldFont: xft:Anonymous Pro B:style=Bold:size=11
+!! URxvt.italicFont: xft:Anonymous Pro I:style=Italic:size=11
+!! URxvt.boldItalicfont: xft:Anonymous Pro BI:style=Bold Italic:size=11
+
+URxvt.font: xft:Iosevka:style=Regular:size=12, xft:Font Awesome Free 5:style=Regular:size=15, xft:Font Awesome Free 5:style=Solid:size=15emojis, xft:Dejavu Sans Mono:pixelsize=15
+URxvt.boldFont: xft:Iosevka:style=Bold:size=12
+URxvt.italicFont: xft:Iosevka:style=Italic:size=12
+URxvt.boldItalicfont: xft:Iosevka:style=Bold Italic:size=12      
+
+!! URxvt.font: xft:Iosevka,Iosevka Extralight:style=Regular:size=11, xft:Font Awesome Free 5:style=Regular:size=11, xft:Font Awesome Free 5:style=Solid:size=11!! emojis
+!! URxvt.boldFont: xft:Iosevka,Iosevka Extralight:style=Bold:size=11
+!! URxvt.italicFont: xft:Iosevka,Iosevka Extralight:style=Italic:size=11
+!! URxvt.boldItalicfont: xft:Iosevka,Iosevka Extralight:style=Bold Italic:size=11       
+
+URxvt.letterSpace: 0.5
 URxvt.lineSpace: 0
 URxvt.geometry: 92x24
 URxvt.internalBorder: 24
@@ -17,8 +29,8 @@ URxvt.urgentOnBell: true
 URxvt.depth: 32
 URxvt.iso14755: false
 URxvt.fading: 10
-URxvt.fadeColor: #000000
-Urxvt.transparent: true
+!! URxvt.fadeColor: #000000
+!! Urxvt.transparent: true
 URxvt.shading:30
 
 !! Common Keybinds for Navigations
@@ -30,8 +42,10 @@ URxvt.keysym.Control-Right: \033[1;5C
 URxvt.keysym.Control-Left: \033[1;5D
 
 !! Extensions
+!! Requires xsel
+URxvt.perl-lib: /home/klingsor/.config/urxvt
 !! Copy Paste & Other Extensions
-URxvt.perl-ext-common: default,clipboard,url-select,keyboard-select,resize-font
+URxvt.perl-ext-common: clipboard,url-select,keyboard-select,resize-font
 URxvt.copyCommand: xclip -i -selection clipboard
 URxvt.pasteCommand: xclip -o -selection clipboard
 URxvt.keysym.M-c: perl:clipboard:copy
@@ -46,7 +60,8 @@ URxvt.urlLauncher: firefox
 URxvt.underlineURLs: true
 URxvt.urlButton: 1
 !! resize 
-URxvt.resize-font.smaller:	C--
+URxvt.resize-font.smaller:	C-minus
 
-URxvt.resize-font.bigger:	C-+
-
+URxvt.resize-font.bigger:	C-plus
+URxvt.keysym.C-equal:     resize-font:reset
+!!to reload: xrdb .Xresources 
