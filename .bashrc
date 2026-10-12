@@ -130,7 +130,7 @@ alias lang='setxkbmap -query |grep -q us && setxkbmap es || setxkbmap us'
 export EDITOR=vim
 # alias puma="ssh estudiante@puma.cnyn.unam.mx"
 alias sshkumiai="expect ~/.config/expects/sshkumiai.sh"
-export TERM=xterm-256color
+[ "$TERM" != "xterm-kitty" ] && export TERM=xterm-256color
 export PATH="/root/.local/bin:$PATH"
 export PATH="/home/klingsor/.local/pipx/venvs/pywalfox/lib/python3.11/site-packages/pywalfox/bin:$PATH"
 export PATH="home/klingsor/.cargo/bin:$PATH"

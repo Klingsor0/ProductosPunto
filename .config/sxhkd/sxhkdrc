@@ -1,102 +1,151 @@
-# RELOAD DE CONFIGURACIONES
+# RELOAD DE CONFIGURACIONES xev es el comando usado para averiguar nombres de teclas 
 # make sxhkd reload its configuration files
-alt + shift + Escape
+alt + shift + Escape 
 	pkill -USR1 -x sxhkd
 
+
 # quit or restart bspwm
-alt + shift + {q,r}
+alt + shift + {q,r} 
 	bspc {quit,wm -r}
 
 ########################################################################################
 
-#MOV & FOCUS : super + *
-# terminal emulator
-super + Return
+#MOV & FOCUS : super + * terminal emulator
+
+# Terminal
+super + Return 
 	urxvt
 
-# close or kill a window 
-super + {_,shift + }BackSpace
+# close or kill a window
+super + {_,shift + }BackSpace 
 	bspc node -{c,k}
 
-#movement focus
-super + {h,j,k,l}
+# movement focus
+super + {h,j,k,l} 
 	bspc node -f {west,south,north,east}
 
+# switch focus between the windows of the current
+super + {_,shift} + Tab 
+	bspc node -f {next,prev}.local
+
+# Hide/Unhide window
+super + alt + i 
+	~/.config/sxhkd/winhide
+# Toggle floating on and off
+super + alt +  o 
+	bspc node focused.tiled -t floating || bspc node focused.floating -t tiled
+
+# Seguimiento
+super + shift + o 
+	~/.config/sxhkd/Navi.sh
+
 # move focus to the nth desktop
-ctrl + super + {0-5}
-	bspc desktop -f {0,I,II,III,IV,V}
+ctrl + {_,shift + }super + {0-9} 
+	bspc {desktop -f, node -d} {0,I,II,III,IV,V, VI,VII,VIII,IX}
 
 # move focus to the next desktop
-ctrl + super + {Left,Right}
+ctrl + {_, shift } + super + {h,l} 
+	bspc {desktop -f, node -d} {prev,next}
+
+# move to the next destkop scroll
+ctrl  + super + {button4, button5} 
 	bspc desktop -f {prev,next}
 
-# switch focus between the windows of the current 
-super + {_,shift} +  Tab
-	bspc node -f {next,prev}.local 
+
+# Fullscreen actual node
+super + u 
+	bspc node -t \~fullscreen
 
 ######################################################################################
 
-#MOV & CONT-EXPAND-SWAP
-# create a new terminal window or swap the current one to the biggest one in t
-super + alt + u
+#MOV & CONT-EXPAND-SWAP create a new terminal window or swap the current one to the 
+
+# biggest one in t
+super + alt + u 
 	bspc node -s biggest.local
 
 # expand a window by moving one of its side outward
-super + alt + {h,j,k,l}
+super + alt + {h,j,k,l} 
 	bspc node -z {left -20 0,bottom 0 20,top 0 -20,right 20 0}
 
 # Contract a window by moving one of its side inward
-super + alt + shift + {h,j,k,l}
+super + alt + shift + {h,j,k,l} 
 	bspc node -z {right -20 0,top 0 20,bottom 0 -20,left 20 0}
 
 # focus or send a window to the given desktop
-#ctrl + super + shift + {0-5}
-#	bspc node -d "^{0,I,II,III,IV,V}"
+super + alt + shift + {0-5} 
+	bspc node -d "^{0,I,II,III,IV,V}"
 
-
-#Hide/Unhide window
-super + alt + i
-	~/.config/sxhkd/winhide
-# Toggle floating on and off
-super + alt +  o
-	bspc node focused.tiled -t floating || bspc node focused.floating -t tiled
 
 # Move a floating window
-super + alt + {Left,Right,Up,Down}
+super + alt + {Left,Right,Up,Down} 
 	xdo move {-x -20, -x +20, -y -20, -y +20}
 
+# rotate parent
+super + alt + r 
+	bspc node @parent -R 90
+
+# 
+
 #######################################################################################
 
-#CONF SETS DE FN
-# brillo
-XF86MonBrightnessUp
-	~/.config/sxhkd/brightness.sh 1
+#CONF SETS DE FN brillo
+# XF86MonBrightnessUp ~/.config/sxhkd/brightness.sh 1
 
-XF86MonBrightnessDown
-	~/.config/sxhkd/brightness.sh 2
+# XF86MonBrightnessDown ~/.config/sxhkd/brightness.sh 2
 
 # volumen
-XF86AudioRaiseVolume
- pactl set-sink-volume 0 +2%;\
- dunstify -r 1234 "`echo -e "\uf028"` `volume -f '%i'`"
+#XF86AudioRaiseVolume pactl set-sink-volume 0 +2%;\ dunstify -r 1234 "`echo -e 
+ "\uf028"` `volume -f '%i'`"
 
-XF86AudioLowerVolume
- pactl set-sink-volume 0 -2%;\
- dunstify -r 1234 "`echo -e "\uf027"` `volume -f '%i'`"
+#XF86AudioLowerVolume pactl set-sink-volume 0 -2%;\ dunstify -r 1234 "`echo -e 
+ "\uf027"` `volume -f '%i'`"
 
 # take a screenshot
-Print
-	import -window root ~/Pictures/screenshots/screenshot.png
+ctrl + super + s
+  exec flameshot gui
+
+#cambiar de idioma
+F5 
+	setxkbmap -query | grep -q us && setxkbmap es || setxkbmap us
 
 #######################################################################################
 
-#APLICACIONES, SUPER + INICIAL
-# firefox
-super + d
+#APLICACIONES, SUPER + INICIAL 
+# rofi powermenu
+super + F7
+	 rofi -show power-menu -modi power-menu:rofi-power-menu
+
+# rofi drun
+super + F6
+    rofi -show drun
+
+# rofi window
+super + F1
+    rofi -show window
+
+# rofi run
+super + F2
+    rofi -show run
+
+# rofi ssh
+super + F3
+    rofi -show ssh
+
+# rofi sxhkd
+super + F4
+	bash ~/.config/rofi/rofi-keys
+
+# rofi sxhkd
+super + F5
+	bash ~/.config/rofi/rofi-edit/rofi-edit
+
+#firefox
+super + d 
 	firefox
 
 # ranger
-super + r
+super + r 
 	urxvt -e ranger
 
 
@@ -104,23 +153,91 @@ super + r
 super + 4 
 	surf https://boards.4channel.org/
 
-# open surf
-super + s
-	surf https://google.com
+# open surf super + s
+#	surf https://google.com
 
-# open vim
-# para abrir vim se da escape en la terminal y luego super+v, parece ser un buitin en el vim mode no lo se 
-super + v
+# open vim para abrir vim se da escape en la terminal y luego super+v, parece ser un 
+# buitin en el vim mode no lo se
+super + v 
 	urxvt -e vi
+
 # open inkcsape
-super + i
+super + e 
 	inkscape
-# open 
-super + g
+
+# open chrome
+super + g 
 	google-chrome
+	
 # open calibre
-super + c
+super + c 
 	calibre
+
 #open solfege
-super + t
-	solfege
+super + t 
+	urxvt -name float -e vit
+
+# open pspp Abrir notas en carpeta de obsidian
+# super + n urxvt -cd "/home/klingsor/obsidian" -e vi
+
+# Abrir bibliotec super + l
+#	urxvt -e ranger ~/documentos/Calibre\ Library/
+
+# Abrir sxhkd cmd
+super + s 
+	urxvt -name float -e less ~/.config/sxhkd/sxhkdrc
+
+# Abrir whatsapp
+super + w 
+	snap run whatsie
+
+# Abrir bricscad
+super + b 
+	bricscadv23
+
+# Abrir Calculadora
+super + q 
+	speedcrunch
+
+# Rnote 
+super + n
+	 snap run rnote
+
+# Wolfram 
+super + w
+	wljs-frontend
+
+# Newsflash
+super + f
+	flatpak run io.gitlab.news_flash.NewsFlash
+
+# flameshot
+super + p
+	flameshot gui
+
+super + m
+	spotify
+
+# zotero
+super + z
+	zotero
+
+# obsidian
+super + o
+	obsidian
+
+#########################################################################
+# Atajos para Numpad
+#super + KP_{0-9,Divide,Multiply,Subtract,Add,Decimal,Enter,Separator}
+#    notify-send {0-9,Divide,Multiply,Subtract,Add,Decimal,Enter,Separator}
+#
+
+super + {Num_Lock,@Print,Insert,Home,Prior,Delete,End,Next,Scroll_Lock,Pause}
+    notify-send {Num_Lock,Print,Insert,Home,Prior,Delete,End,Next,Scroll_Lock,Pause}
+
+
+#
+# ATAJOS DE CHROME ctrl + N | Nueva ventana ctrl + T | Nueva ventana y ve a ella 
+# ctrl + shift + T | Reabre una pestaña recién cerra y va a ella ctrl + Tab | 
+# Pestaña Siguiente ctrl + shift + Tab | Pestaña anterior alt + Izq.Flecha | Pagina 
+# anterior en el hisotrial alt + Der.Flecha | Pagina anterior en el hisotrial
