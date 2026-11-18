@@ -1,0 +1,142 @@
+require("lazy").setup({
+
+  -- File tree
+  { "preservim/nerdtree",
+    cmd = "NERDTreeToggle",
+    config = function()
+      vim.cmd([[
+        autocmd bufenter * if (winnr("$") == 1 && exists("b:NERDTree") && b:NERDTree.isTabTree()) | q | endif
+      ]])
+    end,
+  },
+
+  -- Pywal colorscheme (loaded first, highest priority)
+  { "dylanaraps/wal.vim",
+    lazy = false,
+    priority = 1000,
+    config = function()
+      vim.cmd("colorscheme wal")
+    end,
+  },
+
+  -- Status line
+  { "vim-airline/vim-airline",
+    dependencies = { "vim-airline/vim-airline-themes" },
+    config = function()
+      vim.g.airline_theme = "wal"
+    end,
+  },
+
+  -- LaTeX
+  { "lervag/vimtex",
+    ft = { "tex", "latex" },
+    config = function()
+      vim.g.tex_flavor = "latex"
+      vim.g.vimtex_view_method = "zathura"
+      vim.g.vimtex_quickfix_mode = 1
+      vim.opt.conceallevel = 1
+      vim.g.tex_conceal = "abdmg"
+    end,
+  },
+
+  -- Snippets
+  { "SirVer/ultisnips",
+    config = function()
+      vim.g.UltiSnipsExpandTrigger = "<tab>"
+      vim.g.UltiSnipsJumpForwardTrigger = "<tab>"
+      vim.g.UltiSnipsJumpBackwardTrigger = "<s-tab>"
+      vim.g.UltiSnipsEditSplit = "vertical"
+    end,
+  },
+
+  -- Git
+  { "tpope/vim-fugitive" },
+
+  -- Pandoc / Rmarkdown
+  { "vim-pandoc/vim-pandoc" },
+  { "vim-pandoc/vim-pandoc-syntax" },
+  { "vim-pandoc/vim-rmarkdown" },
+
+  -- Julia
+  { "JuliaEditorSupport/julia-vim" },
+
+  -- Taskwarrior
+  { "blindFS/vim-taskwarrior" },
+
+  -- LAMMPS syntax
+  { "https://github.com/tommason14/lammps.vim" },
+
+  -- Image rendering (kitty graphics protocol)
+  { "3rd/image.nvim",
+    build = false,
+    config = function()
+      require("image").setup({
+        backend = "kitty",
+        integrations = {
+          markdown = { enabled = true, download_remote_images = true },
+          neorg = { enabled = false },
+          typst = { enabled = false },
+        },
+        max_width = 100,
+        max_height = 20,
+        max_height_window_percentage = math.huge,
+        max_width_window_percentage = math.huge,
+        window_overlap_clear_enabled = true,
+        window_overlap_clear_ft_ignore = { "cmp_menu", "cmp_docs", "" },
+        editor_only_render_when_focused = false,
+        tmux_show_only_in_active_window = true,
+        hijack_file_patterns = { "*.png", "*.jpg", "*.gif", "*.webp", "*.svg" },
+      })
+    end,
+  },
+
+  -- Jupyter kernel integration with inline output
+  { "benlubas/molten-nvim",
+    version = "^1.0.0",
+    build = ":UpdateRemotePlugins",
+    init = function()
+      vim.g.molten_image_provider = "image.nvim"
+      vim.g.molten_output_win_max_height = 20
+      vim.g.molten_auto_open_output = false
+      vim.g.molten_wrap_output = true
+      vim.g.molten_virt_text_output = true
+      vim.g.molten_virt_lines_off_by_1 = true
+    end,
+    keys = {
+      { "<leader>mi", ":MoltenInit<CR>",              desc = "Init kernel" },
+      { "<leader>e",  ":MoltenEvaluateOperator<CR>",  desc = "Evaluate operator", expr = true },
+      { "<leader>rr", ":MoltenReevaluateCell<CR>",    desc = "Re-evaluate cell" },
+      { "<leader>os", ":noautocmd MoltenEnterOutput<CR>", desc = "Enter output" },
+      { "<leader>oh", ":MoltenHideOutput<CR>",        desc = "Hide output" },
+      { "<leader>md", ":MoltenDelete<CR>",            desc = "Delete cell" },
+    },
+  },
+
+  -- Markdown rendering
+  { "MeanderingProgrammer/render-markdown.nvim",
+    dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" },
+    ft = { "markdown", "quarto", "rmarkdown" },
+    config = function()
+      require("render-markdown").setup({
+        file_types = { "markdown", "quarto", "rmarkdown" },
+      })
+    end,
+  },
+
+  -- Treesitter (required by render-markdown)
+  { "nvim-treesitter/nvim-treesitter",
+    build = ":TSUpdate",
+    event = { "BufReadPost", "BufNewFile" },
+    opts = {
+      ensure_installed = { "markdown", "markdown_inline", "python", "lua", "r" },
+      highlight = { enable = true },
+    },
+    config = function(_, opts)
+      pcall(function() require("nvim-treesitter.configs").setup(opts) end)
+    end,
+  },
+
+  -- Icons (required by render-markdown)
+  { "nvim-tree/nvim-web-devicons", lazy = true },
+
+})
