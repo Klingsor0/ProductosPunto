@@ -130,12 +130,15 @@ require("lazy").setup({
       vim.g.molten_virt_lines_off_by_1 = true
     end,
     keys = {
-      { "<leader>mi", ":MoltenInit<CR>",              desc = "Init kernel" },
-      { "<leader>e",  ":MoltenEvaluateOperator<CR>",  desc = "Evaluate operator", expr = true },
-      { "<leader>rr", ":MoltenReevaluateCell<CR>",    desc = "Re-evaluate cell" },
-      { "<leader>os", ":noautocmd MoltenEnterOutput<CR>", desc = "Enter output" },
-      { "<leader>oh", ":MoltenHideOutput<CR>",        desc = "Hide output" },
-      { "<leader>md", ":MoltenDelete<CR>",            desc = "Delete cell" },
+      { "<leader>mi", ":MoltenInit<CR>",                   desc = "Init kernel" },
+      { "<leader>e",  function() return vim.fn["MoltenEvaluateOperator"]() end,
+                      expr = true, desc = "Evaluate operator" },
+      { "<leader>el", ":MoltenEvaluateLine<CR>",           desc = "Evaluate line" },
+      { "<leader>e",  ":<C-u>MoltenEvaluateVisual<CR>",   mode = "v", desc = "Evaluate visual" },
+      { "<leader>rr", ":MoltenReevaluateCell<CR>",         desc = "Re-evaluate cell" },
+      { "<leader>os", ":noautocmd MoltenEnterOutput<CR>",  desc = "Enter output" },
+      { "<leader>oh", ":MoltenHideOutput<CR>",             desc = "Hide output" },
+      { "<leader>md", ":MoltenDelete<CR>",                 desc = "Delete cell" },
     },
   },
 
