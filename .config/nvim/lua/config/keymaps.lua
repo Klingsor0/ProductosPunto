@@ -97,8 +97,20 @@ map("n", "<leader>p", ":!zathura <C-r>%<BS><BS><BS>pdf &<CR><CR>")
 -- Filetype autocommands
 local au = vim.api.nvim_create_autocmd
 
--- Rmarkdown filetype
+-- Rmarkdown / Quarto filetype
 au({ "BufRead", "BufNewFile" }, { pattern = "*.Rmd", command = "set filetype=rmarkdown" })
+au({ "BufRead", "BufNewFile" }, { pattern = "*.qmd", command = "set filetype=quarto" })
+
+-- Quarto keymaps (cell-aware execution via molten)
+au("FileType", { pattern = "quarto", callback = function()
+  local ok, runner = pcall(require, "quarto.runner")
+  if not ok then return end
+  map("n", "<leader>rc", runner.run_cell,  { buffer = true, silent = true, desc = "Run cell" })
+  map("n", "<leader>ra", runner.run_above, { buffer = true, silent = true, desc = "Run above" })
+  map("n", "<leader>rA", runner.run_all,   { buffer = true, silent = true, desc = "Run all" })
+  map("n", "<leader>rl", runner.run_line,  { buffer = true, silent = true, desc = "Run line" })
+  map("v", "<leader>r",  runner.run_range, { buffer = true, silent = true, desc = "Run range" })
+end })
 
 -- Rmarkdown functions
 local function rmd_render_and_preview()

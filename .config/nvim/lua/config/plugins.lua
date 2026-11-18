@@ -161,11 +161,38 @@ require("lazy").setup({
     build = ":TSUpdate",
     event = { "BufReadPost", "BufNewFile" },
     opts = {
-      ensure_installed = { "markdown", "markdown_inline", "python", "lua", "r" },
+      ensure_installed = { "markdown", "markdown_inline", "python", "lua", "r", "query" },
       highlight = { enable = true },
     },
     config = function(_, opts)
       pcall(function() require("nvim-treesitter.configs").setup(opts) end)
+    end,
+  },
+
+  -- LSP completions and diagnostics inside embedded code blocks
+  { "jmbuhr/otter.nvim",
+    lazy = true,
+    dependencies = { "nvim-treesitter/nvim-treesitter" },
+    opts = {},
+  },
+
+  -- Quarto document support (.qmd): cell-aware execution via molten
+  { "quarto-nvim/quarto-nvim",
+    ft = { "quarto" },
+    dependencies = { "jmbuhr/otter.nvim", "nvim-treesitter/nvim-treesitter" },
+    config = function()
+      require("quarto").setup({
+        lspFeatures = {
+          languages = { "python", "r", "julia", "bash" },
+          chunks = "all",
+          diagnostics = { enabled = true, triggers = { "BufWritePost" } },
+          completion = { enabled = true },
+        },
+        codeRunner = {
+          enabled = true,
+          default_method = "molten",
+        },
+      })
     end,
   },
 
