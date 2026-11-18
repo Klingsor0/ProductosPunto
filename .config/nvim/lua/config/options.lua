@@ -20,6 +20,4 @@ vim.opt.statusline = "%f"
 vim.opt.termguicolors = false
 vim.opt.background = "dark"
 
--- highlight bold cursor line
-vim.cmd("highlight Cursorline cterm=bold ctermbg=black")
 vim.cmd("autocmd VimEnter * echo '>^.^<'")
