@@ -129,6 +129,8 @@ require("lazy").setup({
       vim.g.molten_wrap_output = true
       vim.g.molten_virt_text_output = true
       vim.g.molten_virt_lines_off_by_1 = true
+      -- set plotly to png so molten can render it via image.nvim
+      vim.g.molten_kernel_init_script = "import plotly.io as pio; pio.renderers.default = 'png'"
     end,
     keys = {
       { "<leader>mi", ":MoltenInit<CR>",                   desc = "Init kernel" },
