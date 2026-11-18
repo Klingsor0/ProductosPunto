@@ -39,6 +39,25 @@ require("lazy").setup({
     end,
   },
 
+  -- LaTeX concealment (nicer math symbols)
+  { "KeitaNakamura/tex-conceal.vim",
+    ft = { "tex", "latex" },
+    config = function()
+      vim.opt.conceallevel = 1
+      vim.g.tex_conceal = "abdmg"
+      vim.cmd("hi Conceal ctermbg=none")
+    end,
+  },
+
+  -- LeetCode
+  { "ianding1/leetcode.vim",
+    cmd = { "LeetCodeList", "LeetCodeTest", "LeetCodeSubmit" },
+    config = function()
+      vim.g.leetcode_browser = "firefox"
+      vim.g.leetcode_china = 1
+    end,
+  },
+
   -- Snippets
   { "SirVer/ultisnips",
     config = function()
