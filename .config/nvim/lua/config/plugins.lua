@@ -16,12 +16,12 @@ require("lazy").setup({
     priority = 1000,
     config = function()
       vim.cmd("colorscheme wal")
-      -- cursorline: underline only — ctermbg=0 is invisible on solid bg
-      vim.cmd("highlight CursorLine cterm=underline ctermbg=NONE ctermfg=NONE")
+      -- cursorline: solid dark bg contrasts against 0.85 opacity kitty bg
+      vim.cmd("highlight CursorLine cterm=NONE ctermbg=0 ctermfg=NONE")
       vim.api.nvim_create_autocmd("ColorScheme", {
         pattern = "*",
         callback = function()
-          vim.cmd("highlight CursorLine cterm=underline ctermbg=NONE ctermfg=NONE")
+          vim.cmd("highlight CursorLine cterm=NONE ctermbg=0 ctermfg=NONE")
         end,
       })
     end,
