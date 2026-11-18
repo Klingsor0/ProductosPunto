@@ -177,7 +177,7 @@ require("lazy").setup({
   },
 
   -- Quarto document support (.qmd): cell-aware execution via molten
-  { "quarto-nvim/quarto-nvim",
+  { "quarto-dev/quarto-nvim",
     ft = { "quarto" },
     dependencies = { "jmbuhr/otter.nvim", "nvim-treesitter/nvim-treesitter" },
     config = function()
