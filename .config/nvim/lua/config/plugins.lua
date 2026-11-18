@@ -150,6 +150,9 @@ require("lazy").setup({
     dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" },
     ft = { "markdown", "quarto", "rmarkdown" },
     config = function()
+      -- quarto and rmarkdown use the markdown treesitter parser
+      vim.treesitter.language.register("markdown", "quarto")
+      vim.treesitter.language.register("markdown", "rmarkdown")
       require("render-markdown").setup({
         file_types = { "markdown", "quarto", "rmarkdown" },
       })
