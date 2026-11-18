@@ -1,0 +1,8 @@
+#!/bin/sh
+# Reload wal colorscheme in all running nvim instances.
+# Nvim sockets live in $XDG_RUNTIME_DIR (e.g. /run/user/1000/nvim.PID.0)
+# with a /tmp fallback for older setups.
+_dir="${XDG_RUNTIME_DIR:-/tmp}"
+for addr in "$_dir"/nvim.*.0 /tmp/nvim*.sock; do
+    [ -S "$addr" ] && nvim --server "$addr" --remote-send ':colorscheme wal<CR>' 2>/dev/null
+done
