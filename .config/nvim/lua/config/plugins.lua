@@ -120,6 +120,7 @@ require("lazy").setup({
   -- Jupyter kernel integration with inline output
   { "benlubas/molten-nvim",
     version = "^1.0.0",
+    lazy = false,
     build = ":UpdateRemotePlugins",
     init = function()
       vim.g.molten_image_provider = "image.nvim"
