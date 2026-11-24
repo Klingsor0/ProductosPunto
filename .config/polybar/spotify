@@ -1,0 +1,91 @@
+#!/usr/bin/python3
+
+import shlex
+import sys
+
+from gi.repository import Gio, GLib
+
+
+BUS_NAME = "org.mpris.MediaPlayer2.spotify"
+OBJECT_PATH = "/org/mpris/MediaPlayer2"
+PLAYER = "org.mpris.MediaPlayer2.Player"
+METHODS = {"previous": "Previous", "toggle": "PlayPause", "next": "Next"}
+COMMAND = shlex.quote(__file__)
+
+
+def action(command, label):
+    return f"%{{A1:{command}:}}{label}%{{A}}"
+
+
+def button(command, glyph):
+    return action(f"{COMMAND} {command}", f"%{{T7}}{glyph}%{{T-}}")
+
+
+def property_value(player, name, default):
+    value = player.get_cached_property(name)
+    return value.unpack() if value is not None else default
+
+
+def watch(player):
+    previous_line = None
+
+    def update(*_args):
+        nonlocal previous_line
+        icon = "%{T8}%{T-}"
+        if player.get_name_owner() is None:
+            line = action("spotify >/dev/null 2>&1", icon)
+        else:
+            metadata = property_value(player, "Metadata", {})
+            title = metadata.get("xesam:title", "")
+            artist = ", ".join(metadata.get("xesam:artist", []))
+            track = " ".join(" – ".join(filter(None, (artist, title))).split())
+            if len(track) > 50:
+                track = track[:49].rstrip() + "…"
+            # Escape the start of Polybar markup in track data.
+            track = track.replace("%{", "% {")
+            playing = property_value(player, "PlaybackStatus", "Stopped") == "Playing"
+            line = "  ".join(
+                part for part in (
+                    icon,
+                    track,
+                    button("previous", ""),
+                    button("toggle", "" if playing else ""),
+                    button("next", ""),
+                ) if part
+            )
+        if line != previous_line:
+            print(line, flush=True)
+            previous_line = line
+
+    player.connect("g-properties-changed", update)
+    player.connect("notify::g-name-owner", update)
+    update()
+    GLib.MainLoop().run()
+
+
+def main():
+    command = sys.argv[1] if len(sys.argv) > 1 else "watch"
+    if command != "watch" and command not in METHODS:
+        return 2
+
+    try:
+        player = Gio.DBusProxy.new_for_bus_sync(
+            Gio.BusType.SESSION,
+            Gio.DBusProxyFlags.DO_NOT_AUTO_START,
+            None,
+            BUS_NAME,
+            OBJECT_PATH,
+            PLAYER,
+            None,
+        )
+        if command == "watch":
+            watch(player)
+        elif player.get_name_owner():
+            player.call_sync(METHODS[command], None, Gio.DBusCallFlags.NONE, 2000, None)
+    except (GLib.Error, BrokenPipeError):
+        return 1
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

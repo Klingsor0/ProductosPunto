@@ -70,11 +70,12 @@ font-3 = xft:Anonymous Pro:size=11;1
 font-4 = "FontAwesome:style=Regular:size=9.5"
 font-5 = "Font Awesome 5 Free:style=Regular"
 font-6 = "Font Awesome 5 Free:style=Solid:size=9"
+font-7 = "Font Awesome 5 Brands:style=Regular:size=10"
 ; consultar cheatsheet https://fontawesome.com/v5/cheatsheet/free/solid 
 
 modules-left = bspwm xwindow 
 modules-center = 
-modules-right = backlight pulseaudio filesystem memory cpu  battery date rofi-usb-mount
+modules-right = backlight pulseaudio spotify filesystem memory cpu  battery date rofi-usb-mount
 
 tray-position = right
 tray-padding = 2
@@ -125,12 +126,13 @@ font-2 = Siji:pixelsize=11;1
 font-3 = xft:Anonymous Pro:size=11;1
 font-4 = "Font Awesome 5 Free:style=Regular"
 font-5 = "Font Awesome 5 Brands:style=Regular"
-font-6 = "Font Awesome 5 Free Solid:style=Regular"
+font-6 = "Font Awesome 5 Free:style=Solid:size=9"
+font-7 = "Font Awesome 5 Brands:style=Regular:size=10"
 
 
 modules-left = bspwm xwindow
-modules-center = mpd
-modules-right = backlight pulseaudio memory cpu battery date rofi-usb-mount
+modules-center =
+modules-right = backlight pulseaudio spotify memory cpu battery date rofi-usb-mount
 
 tray-position = right
 tray-padding = 2
@@ -206,6 +208,11 @@ label-empty-padding = 1
 ; Separator in between workspaces
 label-separator = |
 
+
+[module/spotify]
+type = custom/script
+exec = ~/.config/polybar/spotify
+tail = true
 
 [module/mpd]
 type = internal/mpd
