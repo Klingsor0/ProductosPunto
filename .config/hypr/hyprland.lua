@@ -9,7 +9,18 @@ hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
 hl.config({
     general = { layout = "dwindle", gaps_in = 8, gaps_out = 16, border_size = 0 },
     dwindle = { default_split_ratio = 1.236, preserve_split = true },
-    decoration = { rounding = 0, shadow = { enabled = false }, blur = { enabled = false } },
+    decoration = {
+        rounding = 0,
+        shadow = { enabled = false },
+        blur = {
+            enabled = true,
+            size = 9,
+            passes = 3,
+            noise = 0.025,
+            vibrancy = 0.18,
+            new_optimizations = true,
+        },
+    },
     input = {
         kb_layout = "us,es",
         kb_variant = "intl,",
@@ -33,7 +44,9 @@ local function app(keys, command, options)
     hl.bind(keys, dsp.exec_cmd(command), options)
 end
 
-app("SUPER + Return", "kitty")
+-- Blend Kitty's background only so text stays fully opaque.
+local kitty = "kitty --override background_opacity=0.82"
+app("SUPER + Return", kitty)
 hl.bind("SUPER + BackSpace", dsp.window.close())
 hl.bind("SUPER + SHIFT + BackSpace", dsp.window.kill())
 hl.bind("SUPER + Tab", dsp.window.cycle_next())
@@ -74,14 +87,14 @@ app("SUPER + F3", "rofi -show ssh")
 app("SUPER + F6", "rofi -show drun")
 app("SUPER + F7", "rofi -show power-menu -modi power-menu:rofi-power-menu")
 app("SUPER + D", "firefox")
-app("SUPER + R", "kitty ranger")
-app("SUPER + V", "kitty nvim")
+app("SUPER + R", kitty .. " ranger")
+app("SUPER + V", kitty .. " nvim")
 app("SUPER + E", "inkscape")
 app("SUPER + SHIFT + E", "thunar")
 app("SUPER + G", "google-chrome")
 app("SUPER + C", "calibre")
-app("SUPER + T", "kitty --class dotfiles-float vit")
-app("SUPER + S", "kitty --class dotfiles-float less " .. quote(config .. "/hypr/hyprland.lua"))
+app("SUPER + T", kitty .. " --class dotfiles-float vit")
+app("SUPER + S", kitty .. " --class dotfiles-float less " .. quote(config .. "/hypr/hyprland.lua"))
 app("SUPER + W", "wljs-frontend")
 app("SUPER + SHIFT + W", "snap run whatsie")
 app("SUPER + B", "bricscadv23")
@@ -105,4 +118,16 @@ hl.window_rule({
     name = "floating-utilities",
     match = { class = "^(dotfiles-float|mpv|Shutter|PomoDoneApp|Xcinit[.]tcl|org[.]gnome[.]Nautilus)$" },
     float = true,
+})
+
+hl.window_rule({
+    name = "disable-window-blur-by-default",
+    match = { class = ".*" },
+    no_blur = true,
+})
+hl.window_rule({
+    name = "kitty-frosted-glass",
+    match = { class = "^(kitty|dotfiles-float)$" },
+    no_blur = false,
+    rounding = 12,
 })

@@ -16,6 +16,10 @@ From a text TTY, launch the profile directly from this worktree.
 
 The launcher points Hyprland and Waybar at this checkout. Applications such as Kitty, Neovim and Rofi read their usual user configs, which also lets them pick up any local edits. The wallpaper loads the image path saved by Pywal, with a dark solid fallback. Outputs use their preferred modes at scale 1 and automatic placement. Use `hyprctl monitors all` to identify connectors if you want fixed positions.
 
+## Kitty frosted glass
+
+Hyprland composites Kitty’s translucent background with its built-in Kawase blur. The Kitty shortcuts use 82% background opacity, so glyphs stay fully opaque. A three-pass blur, subtle grain and rounded corners give the terminal a macOS-style frosted finish. To tune the effect, change `background_opacity` or the `decoration.blur` settings in [hyprland.lua](.config/hypr/hyprland.lua). After a reload, open a new Kitty window to pick up opacity changes.
+
 ## Shortcuts
 
 | Shortcut | Action |
