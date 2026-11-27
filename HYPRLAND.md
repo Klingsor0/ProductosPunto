@@ -38,8 +38,12 @@ Waybar shows 0–V on the laptop panel (`eDP-1`) and VI–X on the external disp
 | Super + F1 / F2 / F3 / F6 | Rofi windows / run / SSH / apps |
 | Super + F7 | Power menu |
 | Ctrl + Super + S or Super + P | Select a screenshot region, save it in Pictures/Screenshots and copy it |
-| Super + W / Super + Shift + W | Wolfram / Whatsie |
+| Super + D | Open a Firefox window |
+| Super + W / Super + Shift + W | WLJS Notebook / Whatsie |
+| Super + B / Q | BricsCAD / calculator |
 | Alt + Shift + R / Q | Reload / exit Hyprland |
+
+If Firefox is open in another graphical session, quit it there before opening it in Hyprland so Firefox can use your existing profile.
 
 The X11 display watcher, sxhkd helper menus and app-specific window-follow scripts have no direct port here. The config uses native output placement and a special workspace for hiding windows.
 
