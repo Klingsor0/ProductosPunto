@@ -4,7 +4,7 @@ This branch carries the bspwm workflow over to Wayland. Dwindle gives you binary
 
 ## Try the branch
 
-Use Hyprland 0.55 or newer and Waybar 0.16 or newer (or a Waybar build with the Lua IPC fix). The original machine runs Debian 12 Bookworm, whose configured repositories have no Hyprland candidate. Debian 13 Trixie lists Hyprland in backports. Check the Waybar version separately. See [Debian packages](https://packages.debian.org/search?keywords=hyprland&searchon=sourcenames) and [Waybar releases](https://github.com/Alexays/Waybar/releases/tag/0.16.0).
+Use Hyprland 0.55 or newer. The clickable workspace buttons also work with Trixie’s Waybar 0.12 and use Python 3 to follow Hyprland’s workspace events. The original machine runs Debian 12 Bookworm, whose configured repositories have no Hyprland candidate. Debian 13 Trixie lists Hyprland in backports. See [Debian packages](https://packages.debian.org/search?keywords=hyprland&searchon=sourcenames).
 
 The session uses Kitty, Wayland-capable Rofi, Dunst, swaybg, and Waybar. Install Grim, Slurp, wl-clipboard, xdg-user-dirs and libnotify tools for screenshots. Media and applet shortcuts use playerctl, pactl, pavucontrol, brightnessctl, nm-applet and blueman-applet. Install Thunar and GVfs with UDisks support for removable drives, and configure your distribution’s Hyprland portal and PipeWire for screen sharing. The power menu uses [rofi-power-menu](https://github.com/jluttine/rofi-power-menu) from your PATH.
 
