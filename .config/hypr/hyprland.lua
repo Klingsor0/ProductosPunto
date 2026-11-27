@@ -72,10 +72,16 @@ for key, direction in pairs({ H = "l", J = "d", K = "u", L = "r" }) do
     hl.bind("SUPER + " .. key, dsp.focus({ direction = direction }))
     hl.bind("SUPER + SHIFT + " .. key, dsp.window.swap({ direction = direction }))
 end
-for key = 0, 9 do
-    -- Keep the old ordering (0, I, II, ... IX) with Hyprland's positive IDs.
-    local workspace = key + 1
-    hl.workspace_rule({ workspace = tostring(workspace), persistent = true })
+for workspace = 1, 11 do
+    -- Hyprland IDs start at 1, while the desktop labels start at 0.
+    local key = workspace == 11 and "X" or tostring(workspace - 1)
+    local monitor = workspace <= 6 and "eDP-1" or "HDMI-A-2"
+    hl.workspace_rule({
+        workspace = tostring(workspace),
+        monitor = monitor,
+        persistent = true,
+        default = workspace == 1 or workspace == 7,
+    })
     hl.bind("CTRL + SUPER + " .. key, dsp.focus({ workspace = workspace }))
     hl.bind("CTRL + SUPER + SHIFT + " .. key, dsp.window.move({ workspace = workspace, follow = false }))
 end

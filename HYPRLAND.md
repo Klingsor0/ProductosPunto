@@ -24,15 +24,15 @@ Waybar uses a separate dark gradient with a highlighted rim. The backdrop blur i
 
 ## Shortcuts
 
-Waybar shows all ten workspaces on each output, including empty ones.
+Waybar shows 0–V on the laptop panel (`eDP-1`) and VI–X on the external display (`HDMI-A-2`), including empty workspaces.
 
 | Shortcut | Action |
 | --- | --- |
 | Super + Return / R / V | Kitty / Ranger / Neovim |
 | Super + H/J/K/L | Move focus |
 | Super + Shift + H/J/K/L | Swap windows |
-| Ctrl + Super + 0–9 | Switch workspace, in the old 0, I, … IX order |
-| Ctrl + Super + Shift + 0–9 | Send a window to that workspace |
+| Ctrl + Super + 0–9 or X | Switch workspace, in 0, I, … X order |
+| Ctrl + Super + Shift + 0–9 or X | Send a window to that workspace |
 | Super + Alt + I / Super + Alt + Shift + I | Stash a window / toggle the stash |
 | F5 | Switch US International and Spanish layouts |
 | Super + F1 / F2 / F3 / F6 | Rofi windows / run / SSH / apps |

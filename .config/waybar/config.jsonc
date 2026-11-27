@@ -9,12 +9,12 @@
   "modules-left": ["hyprland/workspaces", "hyprland/window"],
   "modules-right": ["backlight", "pulseaudio", "mpris", "disk", "memory", "cpu", "battery", "clock", "custom/files", "tray"],
   "hyprland/workspaces": {
-    "all-outputs": true,
+    "all-outputs": false,
     "sort-by": "id",
     "format": "{icon}",
     "format-icons": {
       "1": "0", "2": "I", "3": "II", "4": "III", "5": "IV",
-      "6": "V", "7": "VI", "8": "VII", "9": "VIII", "10": "IX"
+      "6": "V", "7": "VI", "8": "VII", "9": "VIII", "10": "IX", "11": "X"
     }
   },
   "hyprland/window": {
