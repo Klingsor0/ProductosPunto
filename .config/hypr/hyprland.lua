@@ -138,7 +138,6 @@ hl.window_rule({
     name = "kitty-frosted-glass",
     match = { class = "^(kitty|dotfiles-float)$" },
     no_blur = false,
-    rounding = 14,
     border_size = 1,
     border_color = { colors = { "rgba(b6d8ff80)", "rgba(83a0bc30)" }, angle = 135 },
 })
