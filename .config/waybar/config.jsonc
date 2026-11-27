@@ -1,0 +1,35 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 34,
+  "spacing": 4,
+  "modules-left": ["hyprland/workspaces", "hyprland/window"],
+  "modules-right": ["backlight", "pulseaudio", "mpris", "disk", "memory", "cpu", "battery", "clock", "custom/files", "tray"],
+  "hyprland/workspaces": {
+    "format": "{icon}",
+    "format-icons": {
+      "1": "0", "2": "I", "3": "II", "4": "III", "5": "IV",
+      "6": "V", "7": "VI", "8": "VII", "9": "VIII", "10": "IX"
+    }
+  },
+  "hyprland/window": {
+    "max-length": 42,
+    "separate-outputs": true
+  },
+  "backlight": {"format": "Light {percent}%"},
+  "pulseaudio": {"format": "Vol {volume}%", "format-muted": "Muted", "on-click": "pavucontrol"},
+  "mpris": {
+    "player": "spotify",
+    "format": "▶ {dynamic}",
+    "format-paused": "Ⅱ {dynamic}",
+    "dynamic-order": ["artist", "title"],
+    "dynamic-len": 36
+  },
+  "disk": {"format": "Disk {percentage_used}%", "path": "/"},
+  "memory": {"format": "RAM {percentage}%"},
+  "cpu": {"format": "CPU {usage}%"},
+  "battery": {"format": "Bat {capacity}%", "format-charging": "Charging {capacity}%", "states": {"warning": 25, "critical": 10}},
+  "clock": {"format": "{:%H:%M}", "format-alt": "{:%Y-%m-%d %H:%M}", "tooltip-format": "<tt>{calendar}</tt>"},
+  "custom/files": {"format": "Files", "on-click": "thunar", "tooltip": false},
+  "tray": {"spacing": 8}
+}

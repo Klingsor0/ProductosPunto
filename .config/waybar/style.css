@@ -1,0 +1,32 @@
+* {
+    font-family: monospace;
+    font-size: 12px;
+    min-height: 0;
+}
+
+window#waybar {
+    background: rgba(6, 8, 10, 0.80);
+    color: #dfdfdf;
+}
+
+#workspaces button {
+    border: 0;
+    border-radius: 0;
+    padding: 0 7px;
+    color: #dfdfdf;
+}
+
+#workspaces button.active {
+    background: #252b33;
+    box-shadow: inset 0 -2px #dfdfdf;
+}
+
+#workspaces button.urgent,
+#battery.critical {
+    color: #ff9b8e;
+}
+
+#window, #backlight, #pulseaudio, #mpris, #disk, #memory, #cpu,
+#battery, #clock, #custom-files, #tray {
+    padding: 0 5px;
+}

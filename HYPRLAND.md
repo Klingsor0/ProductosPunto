@@ -1,0 +1,43 @@
+# Hyprland profile
+
+This branch carries the bspwm workflow over to Wayland. Dwindle gives you binary-tree tiling, 16 px outer gaps and borderless windows. Waybar follows the Polybar layout with workspaces and window titles on the left and Spotify, volume, backlight, system stats and the clock on the right. Use **Files** to mount and eject removable drives in Thunar.
+
+## Try the branch
+
+Use Hyprland 0.55 or newer and Waybar 0.16 or newer (or a Waybar build with the Lua IPC fix). The original machine runs Debian 12 Bookworm, whose configured repositories have no Hyprland candidate. Debian 13 Trixie lists Hyprland in backports. Check the Waybar version separately. See [Debian packages](https://packages.debian.org/search?keywords=hyprland&searchon=sourcenames) and [Waybar releases](https://github.com/Alexays/Waybar/releases/tag/0.16.0).
+
+The session uses Kitty, Wayland-capable Rofi, Dunst, swaybg, and Waybar. Install Grim, Slurp, wl-clipboard, xdg-user-dirs and libnotify tools for screenshots. Media and applet shortcuts use playerctl, pactl, pavucontrol, brightnessctl, nm-applet and blueman-applet. Install Thunar and GVfs with UDisks support for removable drives, and configure your distribution’s Hyprland portal and PipeWire for screen sharing. The power menu uses [rofi-power-menu](https://github.com/jluttine/rofi-power-menu) from your PATH.
+
+From a text TTY, launch the profile directly from this worktree.
+
+```sh
+./launch-hyprland.sh
+```
+
+The launcher points Hyprland and Waybar at this checkout. Applications such as Kitty, Neovim and Rofi read their usual user configs, which also lets them pick up any local edits. The wallpaper loads the image path saved by Pywal, with a dark solid fallback. Outputs use their preferred modes at scale 1 and automatic placement. Use `hyprctl monitors all` to identify connectors if you want fixed positions.
+
+## Shortcuts
+
+| Shortcut | Action |
+| --- | --- |
+| Super + Return / R / V | Kitty / Ranger / Neovim |
+| Super + H/J/K/L | Move focus |
+| Super + Shift + H/J/K/L | Swap windows |
+| Ctrl + Super + 0–9 | Switch workspace, in the old 0, I, … IX order |
+| Ctrl + Super + Shift + 0–9 | Send a window to that workspace |
+| Super + Alt + I / Super + Alt + Shift + I | Stash a window / toggle the stash |
+| F5 | Switch US International and Spanish layouts |
+| Super + F1 / F2 / F3 / F6 | Rofi windows / run / SSH / apps |
+| Super + F7 | Power menu |
+| Ctrl + Super + S or Super + P | Select a screenshot region, save it in Pictures/Screenshots and copy it |
+| Super + W / Super + Shift + W | Wolfram / Whatsie |
+| Alt + Shift + R / Q | Reload / exit Hyprland |
+
+The X11 display watcher, sxhkd helper menus and app-specific window-follow scripts have no direct port here. The config uses native output placement and a special workspace for hiding windows.
+
+## GitHub references
+
+- [kokopi-dev/dotfiles](https://github.com/kokopi-dev/dotfiles/tree/master/hyprland) pairs Hyprland with Waybar, Rofi and Thunar after a move from bspwm. This is the closest match to the original workflow.
+- [b2-3c/dotfiles](https://github.com/b2-3c/dotfiles) pairs Kitty with Rofi and Waybar in a full Catppuccin desktop. This profile uses that app combination with colors from the existing Polybar setup.
+- [Cartoone9/dotfiles](https://github.com/Cartoone9/dotfiles) provides a fuller Wayland workflow with Grim, Slurp, wl-clipboard, playerctl and brightnessctl. This profile uses those tools for capture and laptop controls.
+- [Hyprland’s Lua example](https://github.com/hyprwm/Hyprland/blob/v0.55.2/example/hyprland.lua) provides the configuration API.
