@@ -74,8 +74,10 @@ for key, direction in pairs({ H = "l", J = "d", K = "u", L = "r" }) do
 end
 for key = 0, 9 do
     -- Keep the old ordering (0, I, II, ... IX) with Hyprland's positive IDs.
-    hl.bind("CTRL + SUPER + " .. key, dsp.focus({ workspace = key + 1 }))
-    hl.bind("CTRL + SUPER + SHIFT + " .. key, dsp.window.move({ workspace = key + 1, follow = false }))
+    local workspace = key + 1
+    hl.workspace_rule({ workspace = tostring(workspace), persistent = true })
+    hl.bind("CTRL + SUPER + " .. key, dsp.focus({ workspace = workspace }))
+    hl.bind("CTRL + SUPER + SHIFT + " .. key, dsp.window.move({ workspace = workspace, follow = false }))
 end
 hl.bind("CTRL + SUPER + H", dsp.focus({ workspace = "m-1" }))
 hl.bind("CTRL + SUPER + L", dsp.focus({ workspace = "m+1" }))

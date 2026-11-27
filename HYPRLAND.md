@@ -24,6 +24,8 @@ Waybar uses a separate dark gradient with a highlighted rim. The backdrop blur i
 
 ## Shortcuts
 
+Waybar shows all ten workspaces on each output, including empty ones.
+
 | Shortcut | Action |
 | --- | --- |
 | Super + Return / R / V | Kitty / Ranger / Neovim |

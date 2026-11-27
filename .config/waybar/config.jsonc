@@ -9,6 +9,8 @@
   "modules-left": ["hyprland/workspaces", "hyprland/window"],
   "modules-right": ["backlight", "pulseaudio", "mpris", "disk", "memory", "cpu", "battery", "clock", "custom/files", "tray"],
   "hyprland/workspaces": {
+    "all-outputs": true,
+    "sort-by": "id",
     "format": "{icon}",
     "format-icons": {
       "1": "0", "2": "I", "3": "II", "4": "III", "5": "IV",
