@@ -18,7 +18,7 @@ The launcher points Hyprland and Waybar at this checkout. Applications such as K
 
 ## Kitty and Waybar glass
 
-Hyprland blurs Kitty and Waybar using its Kawase compositor effect. Kitty uses an 84% opaque dark tint, a light foreground, and a pastel ANSI palette. The Kitty shortcuts load [the glass palette](.config/kitty/hyprland-glass.conf) after your regular settings. ANSI black remains dark for applications that use it as a background. Applications such as Neovim can supply their own colors.
+Hyprland blurs Kitty and Waybar using its Kawase compositor effect. Kitty uses a 78% opaque dark tint, a light foreground, and a pastel ANSI palette. The Kitty shortcuts load [the glass palette](.config/kitty/hyprland-glass.conf) after your regular settings. ANSI black remains dark for applications that use it as a background. Applications such as Neovim can supply their own colors.
 
 Waybar sits flush against the top and sides of each screen with a separate dark gradient. The backdrop blur is configured in [hyprland.lua](.config/hypr/hyprland.lua), and the bar tint is in [style.css](.config/waybar/style.css). Open a fresh Kitty window after changing its palette. Restart Waybar or the session after changing its styling.
 
