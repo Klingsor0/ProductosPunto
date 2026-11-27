@@ -16,9 +16,11 @@ From a text TTY, launch the profile directly from this worktree.
 
 The launcher points Hyprland and Waybar at this checkout. Applications such as Kitty, Neovim and Rofi read their usual user configs, which also lets them pick up any local edits. The wallpaper loads the image path saved by Pywal, with a dark solid fallback. Outputs use their preferred modes at scale 1 and automatic placement. Use `hyprctl monitors all` to identify connectors if you want fixed positions.
 
-## Kitty frosted glass
+## Kitty and Waybar glass
 
-Hyprland composites Kitty’s translucent background with its built-in Kawase blur. The Kitty shortcuts use 82% background opacity, so glyphs stay fully opaque. A three-pass blur, subtle grain and rounded corners give the terminal a macOS-style frosted finish. To tune the effect, change `background_opacity` or the `decoration.blur` settings in [hyprland.lua](.config/hypr/hyprland.lua). After a reload, open a new Kitty window to pick up opacity changes.
+Hyprland blurs Kitty and Waybar using its Kawase compositor effect. Kitty uses an 84% opaque dark tint, a light foreground, and a pastel ANSI palette. The Kitty shortcuts load [the glass palette](.config/kitty/hyprland-glass.conf) after your regular settings. ANSI black remains dark for applications that use it as a background. Applications such as Neovim can supply their own colors.
+
+Waybar uses a separate dark gradient with a highlighted rim and rounded corners. The backdrop blur is configured in [hyprland.lua](.config/hypr/hyprland.lua), and the bar tint is in [style.css](.config/waybar/style.css). Open a fresh Kitty window after changing its palette. Restart Waybar or the session after changing its styling.
 
 ## Shortcuts
 

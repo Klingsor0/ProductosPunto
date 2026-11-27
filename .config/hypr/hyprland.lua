@@ -1,5 +1,5 @@
-local config = os.getenv("HYPR_DOTFILES_CONFIG") or
-    ((os.getenv("XDG_CONFIG_HOME") or os.getenv("HOME") .. "/.config"))
+local user_config = os.getenv("XDG_CONFIG_HOME") or os.getenv("HOME") .. "/.config"
+local config = os.getenv("HYPR_DOTFILES_CONFIG") or user_config
 local function quote(path)
     return "'" .. path:gsub("'", "'\\''") .. "'"
 end
@@ -14,9 +14,9 @@ hl.config({
         shadow = { enabled = false },
         blur = {
             enabled = true,
-            size = 9,
+            size = 11,
             passes = 3,
-            noise = 0.025,
+            noise = 0.018,
             vibrancy = 0.18,
             new_optimizations = true,
         },
@@ -44,8 +44,17 @@ local function app(keys, command, options)
     hl.bind(keys, dsp.exec_cmd(command), options)
 end
 
--- Blend Kitty's background only so text stays fully opaque.
-local kitty = "kitty --override background_opacity=0.82"
+-- Keep the user's settings and load the glass palette last.
+local kitty_dir = os.getenv("KITTY_CONFIG_DIRECTORY") or user_config .. "/kitty"
+local kitty_config = kitty_dir .. "/kitty.conf"
+local kitty_file = io.open(kitty_config, "r")
+if kitty_file then
+    kitty_file:close()
+else
+    kitty_config = config .. "/kitty/kitty.conf"
+end
+local kitty = "kitty --config " .. quote(kitty_config) ..
+    " --config " .. quote(config .. "/kitty/hyprland-glass.conf")
 app("SUPER + Return", kitty)
 hl.bind("SUPER + BackSpace", dsp.window.close())
 hl.bind("SUPER + SHIFT + BackSpace", dsp.window.kill())
@@ -129,5 +138,13 @@ hl.window_rule({
     name = "kitty-frosted-glass",
     match = { class = "^(kitty|dotfiles-float)$" },
     no_blur = false,
-    rounding = 12,
+    rounding = 14,
+    border_size = 1,
+    border_color = { colors = { "rgba(b6d8ff80)", "rgba(83a0bc30)" }, angle = 135 },
+})
+hl.layer_rule({
+    name = "waybar-glass",
+    match = { namespace = "^waybar$" },
+    blur = true,
+    ignore_alpha = 0.15,
 })
