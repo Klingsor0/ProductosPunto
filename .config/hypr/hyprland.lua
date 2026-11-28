@@ -30,6 +30,8 @@ hl.config({
     misc = { disable_hyprland_logo = true, force_default_wallpaper = 0 },
 })
 
+hl.animation({ leaf = "workspaces", enabled = true, speed = 2, bezier = "default", style = "slidefade 15%" })
+
 hl.on("hyprland.start", function()
     hl.exec_cmd("waybar -c " .. quote(config .. "/waybar/config.jsonc") ..
         " -s " .. quote(config .. "/waybar/style.css"))
