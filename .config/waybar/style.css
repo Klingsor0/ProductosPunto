@@ -31,6 +31,6 @@ window#waybar {
 }
 
 #window, #backlight, #pulseaudio, #mpris, #disk, #memory, #cpu,
-#battery, #clock, #custom-files, #tray {
+#battery, #clock, #privacy, #custom-displays, #custom-files, #tray {
     padding: 0 5px;
 }

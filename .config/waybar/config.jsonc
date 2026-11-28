@@ -4,7 +4,7 @@
   "height": 34,
   "spacing": 4,
   "modules-left": ["group/workspaces", "hyprland/window"],
-  "modules-right": ["backlight", "pulseaudio", "mpris", "disk", "memory", "cpu", "battery", "clock", "custom/files", "tray"],
+  "modules-right": ["backlight", "pulseaudio", "mpris", "disk", "memory", "cpu", "battery", "clock", "privacy", "custom/displays", "custom/files", "tray"],
   "group/workspaces": {
     "orientation": "horizontal",
     "modules": ["custom/workspace#1", "custom/workspace#2", "custom/workspace#3", "custom/workspace#4", "custom/workspace#5", "custom/workspace#6", "custom/workspace#7", "custom/workspace#8", "custom/workspace#9", "custom/workspace#10", "custom/workspace#11"]
@@ -69,7 +69,7 @@
     "separate-outputs": true
   },
   "backlight": {"format": "Light {percent}%"},
-  "pulseaudio": {"format": "Vol {volume}%", "format-muted": "Muted", "on-click": "pavucontrol"},
+  "pulseaudio": {"format": "Vol {volume}%", "format-muted": "Muted", "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle"},
   "mpris": {
     "player": "spotify",
     "format": "▶ {dynamic}",
@@ -82,6 +82,15 @@
   "cpu": {"format": "CPU {usage}%"},
   "battery": {"format": "Bat {capacity}%", "format-charging": "Charging {capacity}%", "states": {"warning": 25, "critical": 10}},
   "clock": {"format": "{:%H:%M}", "format-alt": "{:%Y-%m-%d %H:%M}", "tooltip-format": "<tt>{calendar}</tt>"},
+  "privacy": {
+    "icon-size": 16,
+    "modules": [{"type": "screenshare", "tooltip": true}]
+  },
+  "custom/displays": {
+    "format": "Displays",
+    "tooltip-format": "Extend, mirror or turn off the HDMI display",
+    "on-click": "\"${HYPR_DOTFILES_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}}/hypr/displays.sh\""
+  },
   "custom/files": {"format": "Files", "on-click": "thunar", "tooltip": false},
   "tray": {"spacing": 8}
 }

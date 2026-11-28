@@ -34,7 +34,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("waybar -c " .. quote(config .. "/waybar/config.jsonc") ..
         " -s " .. quote(config .. "/waybar/style.css"))
     hl.exec_cmd("dunst")
-    hl.exec_cmd("nm-applet --indicator")
+    hl.exec_cmd(quote(config .. "/hypr/session-services.sh"))
     hl.exec_cmd("blueman-applet")
     hl.exec_cmd(quote(config .. "/hypr/wallpaper.sh"))
 end)

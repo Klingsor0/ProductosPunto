@@ -1,6 +1,6 @@
 # Hyprland profile
 
-This branch carries the bspwm workflow over to Wayland. Dwindle gives you binary-tree tiling, 16 px outer gaps and borderless windows. Waybar follows the Polybar layout with workspaces and window titles on the left and Spotify, volume, backlight, system stats and the clock on the right. Use **Files** to mount and eject removable drives in Thunar.
+This branch carries the bspwm workflow over to Wayland. Dwindle gives you binary-tree tiling, 16 px outer gaps and borderless windows. Waybar follows the Polybar layout with workspaces and window titles on the left and Spotify, volume, backlight, system stats and the clock on the right. Use **Files** to mount and eject removable drives in Thunar. Click **Vol** to toggle mute. **Displays** opens the extend, mirror and laptop-only choices for the HDMI display. A screen-sharing indicator appears while an app shares a screen through the Hyprland portal.
 
 ## Try the branch
 
@@ -45,7 +45,7 @@ Waybar shows 0–V on the laptop panel (`eDP-1`) and VI–X on the external disp
 
 If Firefox is open in another graphical session, quit it there before opening it in Hyprland so Firefox can use your existing profile.
 
-The X11 display watcher, sxhkd helper menus and app-specific window-follow scripts have no direct port here. The config uses native output placement and a special workspace for hiding windows.
+The Displays menu uses Hyprland's monitor controls for temporary layout changes and requires jq. The sxhkd helper menus and app-specific window-follow scripts have no direct port here. The config uses native output placement and a special workspace for hiding windows.
 
 ## GitHub references
 
