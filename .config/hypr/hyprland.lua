@@ -4,7 +4,15 @@ local function quote(path)
     return "'" .. path:gsub("'", "'\\''") .. "'"
 end
 
-hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
+-- nwg-displays saves monitor rules here; retain automatic placement until its first save.
+local monitor_rules = user_config .. "/hypr/monitors.lua"
+local monitor_file = io.open(monitor_rules, "r")
+if monitor_file then
+    monitor_file:close()
+    dofile(monitor_rules)
+else
+    hl.monitor({ output = "", mode = "preferred", position = "auto", scale = 1 })
+end
 
 hl.config({
     general = { layout = "dwindle", gaps_in = 8, gaps_out = 16, border_size = 0 },
@@ -135,7 +143,7 @@ app("XF86MonBrightnessDown", "brightnessctl set 5%-", { repeating = true })
 
 hl.window_rule({
     name = "floating-utilities",
-    match = { class = "^(dotfiles-float|mpv|Shutter|PomoDoneApp|Xcinit[.]tcl|org[.]gnome[.]Nautilus)$" },
+    match = { class = "^(dotfiles-float|mpv|Shutter|PomoDoneApp|Xcinit[.]tcl|org[.]gnome[.]Nautilus|[Bb]lueman-manager|[Pp]avucontrol)$" },
     float = true,
 })
 
@@ -154,6 +162,14 @@ hl.window_rule({
 hl.layer_rule({
     name = "waybar-glass",
     match = { namespace = "^waybar$" },
+    blur = true,
+    ignore_alpha = 0.15,
+})
+
+-- Match the audio overlay to Waybar's translucent glass.
+hl.layer_rule({
+    name = "quickshell-audio-glass",
+    match = { namespace = "^quickshell-(audio|utils)$" },
     blur = true,
     ignore_alpha = 0.15,
 })

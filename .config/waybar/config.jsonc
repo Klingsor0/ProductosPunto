@@ -4,7 +4,7 @@
   "height": 34,
   "spacing": 4,
   "modules-left": ["group/workspaces", "hyprland/window"],
-  "modules-right": ["backlight", "pulseaudio", "mpris", "disk", "memory", "cpu", "battery", "clock", "privacy", "custom/displays", "custom/files", "tray"],
+  "modules-right": ["backlight", "pulseaudio", "mpris", "disk", "memory", "cpu", "battery", "clock", "privacy", "custom/network-popup", "custom/displays", "custom/files", "tray"],
   "group/workspaces": {
     "orientation": "horizontal",
     "modules": ["custom/workspace#1", "custom/workspace#2", "custom/workspace#3", "custom/workspace#4", "custom/workspace#5", "custom/workspace#6", "custom/workspace#7", "custom/workspace#8", "custom/workspace#9", "custom/workspace#10", "custom/workspace#11"]
@@ -69,7 +69,7 @@
     "separate-outputs": true
   },
   "backlight": {"format": "Light {percent}%"},
-  "pulseaudio": {"format": "Vol {volume}%", "format-muted": "Muted", "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle"},
+  "pulseaudio": {"format": "Vol {volume}%", "format-muted": "Muted", "on-click": "pactl set-sink-mute @DEFAULT_SINK@ toggle", "on-click-right": "\"${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/toggle-popup.sh\" media", "on-click-middle": "pavucontrol"},
   "mpris": {
     "player": "spotify",
     "format": "▶ {dynamic}",
@@ -77,19 +77,21 @@
     "dynamic-order": ["artist", "title"],
     "dynamic-len": 36
   },
-  "disk": {"format": "Disk {percentage_used}%", "path": "/"},
-  "memory": {"format": "RAM {percentage}%"},
-  "cpu": {"format": "CPU {usage}%"},
+  "disk": {"format": "Disk {percentage_used}%", "path": "/", "on-click": "\"${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/toggle-popup.sh\" storage", "on-click-right": "gnome-system-monitor"},
+  "memory": {"format": "RAM {percentage}%", "on-click": "\"${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/toggle-popup.sh\" memory", "on-click-right": "gnome-system-monitor"},
+  "cpu": {"format": "CPU {usage}%", "on-click": "\"${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/toggle-popup.sh\" cpu", "on-click-right": "gnome-system-monitor"},
   "battery": {"format": "Bat {capacity}%", "format-charging": "Charging {capacity}%", "states": {"warning": 25, "critical": 10}},
   "clock": {"format": "{:%H:%M}", "format-alt": "{:%Y-%m-%d %H:%M}", "tooltip-format": "<tt>{calendar}</tt>"},
   "privacy": {
     "icon-size": 16,
     "modules": [{"type": "screenshare", "tooltip": true}]
   },
+  "custom/network-popup": {"format": "Network", "tooltip-format": "Network and Bluetooth popup; use the NetworkManager tray icon for VPNs", "on-click": "\"${XDG_CONFIG_HOME:-$HOME/.config}/quickshell/toggle-popup.sh\" network", "on-click-right": "nm-connection-editor"},
   "custom/displays": {
     "format": "Displays",
-    "tooltip-format": "Extend, mirror or turn off the HDMI display",
-    "on-click": "\"${HYPR_DOTFILES_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}}/hypr/displays.sh\""
+    "tooltip-format": "Left: display settings • Right: quick mirror or extend",
+    "on-click": "\"$HOME/.local/bin/nwg-displays-local\"",
+    "on-click-right": "\"${HYPR_DOTFILES_CONFIG:-${XDG_CONFIG_HOME:-$HOME/.config}}/hypr/displays.sh\""
   },
   "custom/files": {"format": "Files", "on-click": "thunar", "tooltip": false},
   "tray": {"spacing": 8}

@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+if ! /usr/bin/python3 -c 'import gi; gi.require_version("GtkLayerShell", "0.1")' >/dev/null 2>&1; then
+    notify-send 'Display settings' 'Install gir1.2-gtklayershell-0.1 to use nwg-displays.'
+    exit 1
+fi
+export PYTHONPATH="$HOME/.local/share/nwg-displays-0.4.4${PYTHONPATH:+:$PYTHONPATH}"
+exec /usr/bin/python3 -c 'from nwg_displays.main import main; main()' "$@"

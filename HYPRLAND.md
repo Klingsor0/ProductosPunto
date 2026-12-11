@@ -1,6 +1,6 @@
 # Hyprland profile
 
-This branch carries the bspwm workflow over to Wayland. Dwindle gives you binary-tree tiling, 16 px outer gaps and borderless windows. Waybar follows the Polybar layout with workspaces and window titles on the left and Spotify, volume, backlight, system stats and the clock on the right. Use **Files** to mount and eject removable drives in Thunar. Click **Vol** to toggle mute. **Displays** opens the extend, mirror and laptop-only choices for the HDMI display. A screen-sharing indicator appears while an app shares a screen through the Hyprland portal.
+This branch carries the bspwm workflow over to Wayland. Dwindle gives you binary-tree tiling, 16 px outer gaps and borderless windows. Waybar follows the Polybar layout with workspaces and window titles on the left and Spotify, volume, backlight, system stats and the clock on the right. Use **Files** to mount and eject removable drives in Thunar. Click **Vol** to toggle mute, right-click for the audio popup, or middle-click for full audio settings. Click **Displays** to open nwg-displays; right-click for the extend, mirror and laptop-only menu. A screen-sharing indicator appears while an app shares a screen through the Hyprland portal.
 
 ## Try the branch
 
@@ -53,3 +53,7 @@ The Displays menu uses Hyprland's monitor controls for temporary layout changes 
 - [b2-3c/dotfiles](https://github.com/b2-3c/dotfiles) pairs Kitty with Rofi and Waybar in a full Catppuccin desktop. This profile uses that app combination with colors from the existing Polybar setup.
 - [Cartoone9/dotfiles](https://github.com/Cartoone9/dotfiles) provides a fuller Wayland workflow with Grim, Slurp, wl-clipboard, playerctl and brightnessctl. This profile uses those tools for capture and laptop controls.
 - [Hyprland’s Lua example](https://github.com/hyprwm/Hyprland/blob/v0.55.2/example/hyprland.lua) provides the configuration API.
+
+## Display and popup utilities
+
+The locally installed nwg-displays 0.4.4 uses `python3-gi`, `python3-i3ipc`, and `gir1.2-gtklayershell-0.1`. It saves monitor rules to `~/.config/hypr/monitors.lua`, which the Hyprland configuration loads when present. Workspaces retain their existing assignments. The Quickshell popup adaptations and their source are described in `.config/quickshell/README-local.md`. Quickshell and `qml6-module-qtquick-effects` are required. NetworkManager’s tray applet remains available for VPNs.
