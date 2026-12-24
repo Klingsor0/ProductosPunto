@@ -38,6 +38,9 @@ hl.config({
     misc = { disable_hyprland_logo = true, force_default_wallpaper = 0 },
 })
 
+-- Map the Wacom One pen only to its own screen (hyprland.conf is ignored when this Lua config is used).
+hl.device({ name = "wacom-one-pen-display-13-pen", output = "HDMI-A-2" })
+
 hl.animation({ leaf = "workspaces", enabled = true, speed = 2, bezier = "default", style = "slidefade 15%" })
 
 hl.on("hyprland.start", function()
