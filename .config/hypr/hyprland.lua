@@ -41,8 +41,7 @@ hl.config({
 hl.animation({ leaf = "workspaces", enabled = true, speed = 2, bezier = "default", style = "slidefade 15%" })
 
 hl.on("hyprland.start", function()
-    hl.exec_cmd("waybar -c " .. quote(config .. "/waybar/config.jsonc") ..
-        " -s " .. quote(config .. "/waybar/style.css"))
+    hl.exec_cmd(quote(config .. "/hypr/restart-waybar.sh"))
     hl.exec_cmd("dunst")
     hl.exec_cmd(quote(config .. "/hypr/session-services.sh"))
     hl.exec_cmd("blueman-applet")
@@ -76,7 +75,10 @@ hl.bind("SUPER + ALT + R", dsp.layout("togglesplit"))
 hl.bind("SUPER + ALT + I", dsp.window.move({ workspace = "special:hidden", follow = false }))
 hl.bind("SUPER + SHIFT + ALT + I", dsp.workspace.toggle_special("hidden"))
 hl.bind("ALT + SHIFT + Q", dsp.exit())
-app("ALT + SHIFT + R", "hyprctl reload")
+-- Reload Hyprland and restart Waybar (like bspc wm -r restarting polybar).
+local restart_waybar = quote(config .. "/hypr/restart-waybar.sh")
+app("ALT + SHIFT + R", "hyprctl reload; " .. restart_waybar)
+app("ALT + SHIFT + Escape", restart_waybar)
 
 for key, direction in pairs({ H = "l", J = "d", K = "u", L = "r" }) do
     hl.bind("SUPER + " .. key, dsp.focus({ direction = direction }))
